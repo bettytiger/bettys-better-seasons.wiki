@@ -11,49 +11,39 @@ Time flows into a calendar. By default:
 - Each season has three **sub-seasons**: **Early** (days 1–10), **Mid** (11–21), **Late** (22–31).
 - A **7-day week** (Monday–Sunday) and a **year** that counts up from Year 1.
 
-<img width="1025" height="692" alt="image" src="https://github.com/user-attachments/assets/d5072477-6247-4b9f-9e35-60c0d0cfd0c9" />
-
 The date comes from the world's time, so **sleeping through the night or using `/time add` advances the
 calendar correctly** — one night is one day. A server operator can change any of these rules (see
 [Configuration](Configuration.md)) or jump to a date with [commands](Commands.md).
 
 ## 🧭 Seeing the date
-- **Date HUD** — the current date shows in a screen corner (top-left by default), tinted with the season's
-  color. You can move it, scale it, or turn it off in the client config.
-<img width="665" height="338" alt="image" src="https://github.com/user-attachments/assets/e85e476b-5fde-4304-9223-0105e6cacbf9" />
 
-- **F3 debug screen** — shows the weekday, day, sub-season, season, year, the day's progress, and the
-  seasonal status of whatever block you're looking at.
-<img width="326" height="95" alt="image" src="https://github.com/user-attachments/assets/ef3a4d9d-a186-4136-a98c-57df75c09957" />
-<img width="1177" height="717" alt="image" src="https://github.com/user-attachments/assets/448f8f70-8118-4420-86f1-a6c894f91461" />
-
+- **Date HUD** — the current date shows in a screen corner (top-left by default) on its own panel, on two
+  lines (e.g. *"Monday, 1 Year 1"* / *"Early Spring Season"*). It hides while the F3 debug screen is open.
+  You can move it, scale it, or turn it off in the client config.
 - **Season transition** — when a season changes, a short black fade plays: *"End of Summer"* then
   *"Beginning of Autumn"* in the new season's color. The first time you enter a world you'll see a welcome
   fade, e.g. *"Year 1 Spring"*. It can be disabled or its length changed in the client config.
-<img width="352" height="288" alt="2026-10-14_15 28 34" src="https://github.com/user-attachments/assets/e9e381e1-de64-4bb6-8721-2ca516fa7e5d" /> 
-<img width="352" height="288" alt="2026-10-14_15 28 36" src="https://github.com/user-attachments/assets/82b503e9-7ba5-4bb3-9689-5eaf3893866e" />
-
-
 - **Chat notifications** — when the day changes, any calendar events happening that day (and within a few
   days) are announced in chat.
-<img width="610" height="197" alt="image" src="https://github.com/user-attachments/assets/04927222-ad8d-46be-91b0-37c0cfac4a52" />
-<img width="707" height="113" alt="image" src="https://github.com/user-attachments/assets/ce4a6077-adae-461d-9341-3c33e5f917ce" />
 
 ## 📅 The calendar screen
-<img width="126" height="56" alt="image" src="https://github.com/user-attachments/assets/2e6b266a-b2cf-4a61-ad3a-d74dd253f3cb" />
 
 Two items open the calendar screen:
 
 | Item | How to get it | Use |
 | --- | --- | --- |
-| **Calendar** (handheld) | Creative: *Tools & Utilities* tab | Right-click to open |
-| **Wall Calendar** (block) | Creative: *Tools & Utilities* tab | Place it, then right-click |
+| **Calendar** (handheld) | Craft 8 paper around a clock (or Creative: *Tools & Utilities*) | Right-click to open; **Shift + right-click** a surface to place a Wall Calendar |
+| **Wall Calendar** (block) | Placed with the Calendar (Shift + right-click); faces you | Right-click to open |
+
+In singleplayer the game **pauses** while the calendar is open, so you can set up your seasons and events
+without time passing.
 
 The screen shows one season as a month grid:
 
 - **◀ ▶** at the top flip between seasons.
-- **Today** is highlighted; click any day to **select** it (blue outline).
-- Days with events show a colored marker — **hover** to read the event's title, type and description.
+- **Today** has a pulsing purple border; click any day to **select** it (blue outline).
+- Days with events show the event type's **icon** in the middle of the day — **hover** to read the event's
+  title, type and description.
 - The **sidebar** shows how many days until the next season, the next upcoming event, and an
   **"In season now"** crop list (click the list header to collapse/expand it).
 
@@ -64,11 +54,14 @@ If you have permission (see below), three buttons appear under the grid:
 - **Add Event** — opens the editor, pre-filled with the day you selected.
 - **Edit** — edits the event on the selected day.
 - **Delete** — removes the event on the selected day.
-<img width="750" height="481" alt="image" src="https://github.com/user-attachments/assets/2a02e015-c7bf-4cd6-bf51-7420c35d4a7f" />
 
-The editor has fields for **Title**, **Description**, the event **Type** (Birthday / Festival / Holiday /
-Anniversary, click to cycle), **Season**, **Day**, **Year**, and whether it **Repeats** every year or
-happens **once**. Save, Cancel, or Delete.
+The editor has fields for **Title**, **Description**, the event **Type** (Birthday, Festival, Holiday,
+Anniversary, General, Social Gathering, Formal, Party — click to cycle), **Season**, **Day**, **Year**, and
+whether it **Repeats** every year or happens **once**. Save, Cancel, or Delete.
+
+The **Day** must be between 1 and the number of days in a season (31 by default — the label shows the range,
+e.g. *Day (1–31)*). If it's out of range, or the Year is empty, the label turns red and **Save** stays
+disabled until you fix it.
 
 #### Who can edit events?
 
@@ -81,6 +74,40 @@ Controlled by the server's `eventEditPermission` setting:
 | `ALL` | Anyone can edit anything. |
 
 If you can't edit, the buttons simply don't appear.
+
+## 📋 Calendar event presets
+
+A **preset** is a saved set of calendar events — your festivals, birthdays and holidays — that you can
+drop into any new world, so a fresh survival world starts with its calendar already filled in.
+
+### Making a preset
+
+There are two ways, both in-game:
+
+- **From the main menu:** *Singleplayer → Create New World → Game* tab → **Calendar Preset** → **New**.
+  Give it a name, use **Add Event** / **Edit Event** / **Remove Event** to build the list, then **Save**.
+- **From a world you've already set up:** open the calendar and click **Save as Preset**. This copies the
+  world's current events into the preset editor, where you can name it, adjust it, and save.
+
+### Using a preset in a new world
+
+1. *Create New World* → **Game** tab → click **Calendar Preset: None**.
+2. Pick a preset from the list and click **Use Preset** (it's marked *✔ Chosen for this world*).
+3. Create the world as usual. Open your calendar — the preset's events are already there.
+
+The preset is copied into the world once, when it's created; editing the preset later doesn't change worlds
+that already used it. In singleplayer the events are owned by you, so you can edit or delete them.
+**No Preset** clears your choice.
+
+### Preset files
+
+Presets are plain JSON files in `config/bbetter_seasons/presets/` — the **Open Folder** button opens it.
+Copy files in or out to share presets with friends or between installations. They use the same format as
+datapack [event templates](Datapacks.md#event-templates--datansevent_templatesjson), so a preset file can
+also be shipped as a template in a datapack.
+
+> When you create a preset from the main menu, the season picker offers the built-in seasons. If your
+> modpack adds custom seasons, build the calendar in a world and use **Save as Preset** to capture them.
 
 ## 🌱 Seasons and your crops
 

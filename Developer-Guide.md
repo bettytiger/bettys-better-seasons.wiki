@@ -1,8 +1,8 @@
-# Developer Guide </>
+# Developer Guide
 
 How to build on Betty's Better Seasons from your own mod. The library is intentionally thin: it owns the
 date, the seasonal-crop gate, and the calendar UI, and exposes everything else through a public API and
-Forge events. See **[Datapacks](https://github.com/bettytiger/bettys-better-seasons/wiki/Creating-Datapacks)** for the data-driven side.
+Forge events. See **[Datapacks](Datapacks.md)** for the data-driven side.
 
 ## Adding the dependency
 
@@ -15,7 +15,7 @@ repositories {
 }
 
 dependencies {
-    implementation fg.deobf("net.bettytiger:bbetter_seasons:1.0.0-beta-1.20.1")
+    implementation fg.deobf("net.bettytiger:bbetter_seasons:1.1.0-1.20.1")
 }
 ```
 
@@ -25,7 +25,7 @@ dependencies {
 [[dependencies."yourmodid"]]
     modId = "bbetter_seasons"
     mandatory = true                  # false if you keep a no-seasons fallback
-    versionRange = "[1.0.0-beta-1.20.1,)"  # match the version you build against
+    versionRange = "[1.1.0-1.20.1,)"  # match the version you build against
     ordering = "AFTER"
     side = "BOTH"
 ```
@@ -95,6 +95,17 @@ public void registerTypes(RegisterEventTypesEvent e) {
 }
 ```
 
+### Event types & icons
+
+Built-in types (namespace `bbetter_seasons`): `birthday`, `festival`, `holiday`, `anniversary`, `general`,
+`social_gathering`, `formal`, `party`. Give your own types a display name with the lang key
+`event_type.<namespace>.<path>`.
+
+The calendar draws an 8×8 icon in the middle of each day that has an event. It looks for
+`assets/<namespace>/textures/gui/<path>_icon.png` for the event's type — so for
+`yourmod:harvest_festival`, ship `assets/yourmod/textures/gui/harvest_festival_icon.png`. Types without an
+icon fall back to the library's `general_icon`.
+
 ## Code-defined crops: `ISeasonalCrop`
 
 Implement on a crop `Block` to define default seasons/behavior in code. **Datapacks always override these.**
@@ -130,5 +141,8 @@ grow crops in code without firing those events, call `BetterSeasonsAPI.canGrow(.
 ## Side & timing notes
 
 - Seasonal data lives in datapacks (server only) and is synced to clients on login and `/reload`.
-- `addEvent`/`removeEvent` are server-side and re-sync automatically.
+- `addEvent`/`removeEvent` are server-side and re-sync the event list to all players automatically.
+- An event's `day` must be within 1–days per season (31 by default; check `getDate(level)` or the server
+  config). The in-game editor and the edit packet reject anything outside that range, and an event on a day
+  the season doesn't have never triggers.
 - The calendar is created on server start; `BetterSeasonsAPI` calls before then return empty/null safely.

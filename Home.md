@@ -20,7 +20,7 @@ This wiki is split into a **player guide** and a **developer guide**.
 
 ## 🛠️ For developers
 
-- **[Developer Guide](Developers.md)** — add the library as a dependency and use the API and events.
+- **[Developer Guide](https://github.com/bettytiger/bettys-better-seasons/wiki/Developer-Guide)** — add the library as a dependency and use the API and events.
 - **[Datapacks](Datapacks.md)** — define seasons, assign crops to seasons, and pre-fill events.
 
 ---

@@ -128,20 +128,6 @@ The mod ships Spring/Summer/Autumn/Winter (orders 0–3). Add files to insert ne
 referenced by id, so renaming or reordering never breaks crop or event references. If a crop names a
 season that doesn't exist, it's treated as growing in **all** seasons and logged as a warning.
 
-### Custom: Fairy Season
-
-***
-
-<img width="513" height="262" alt="image" src="https://github.com/user-attachments/assets/fb164a47-1ee9-46a3-ac36-ed2c555b5bc0" />
-
-### In-game:
-
-***
-
-<img width="507" height="342" alt="image" src="https://github.com/user-attachments/assets/fd78b8c7-b1c8-41e3-8e03-cf6c0899727c" />
-
-***
-
 ## Seasonal crops — `data/<ns>/seasonal/crops/*.json`
 
 Assign blocks/items to seasons and decide what happens out of season. **The library ships none of these**,
@@ -210,7 +196,7 @@ Pre-fill a world with a group of events (festivals, holidays). Each template is 
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `type` | no | Event type id (default `bbetter_seasons:festival`). Built-ins: `birthday`, `festival`, `holiday`, `anniversary` |
+| `type` | no | Event type id (default `bbetter_seasons:festival`). Built-ins: `birthday`, `festival`, `holiday`, `anniversary`, `general`, `social_gathering`, `formal`, `party` |
 | `title` | no | Display title |
 | `description` | no | Longer text shown in the tooltip |
 | `season` | **yes** | Season id the event falls in |
@@ -220,3 +206,6 @@ Pre-fill a world with a group of events (festivals, holidays). Each template is 
 
 Template events are **world events** (no owner), so by default only operators can edit or delete them
 in-game.
+
+Calendar **presets** that players save in-game (see the [Players Guide](Players.md#-calendar-event-presets))
+use this same file format, so a preset file can be dropped into `event_templates/` to ship it in a datapack.

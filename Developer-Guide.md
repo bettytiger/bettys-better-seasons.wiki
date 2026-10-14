@@ -25,7 +25,7 @@ dependencies {
 [[dependencies."yourmodid"]]
     modId = "bbetter_seasons"
     mandatory = true                  # false if you keep a no-seasons fallback
-    versionRange = "[0.0.1-1.20.1,)"  # match the version you build against
+    versionRange = "[1.0.0-beta-1.20.1,)"  # match the version you build against
     ordering = "AFTER"
     side = "BOTH"
 ```

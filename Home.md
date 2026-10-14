@@ -13,10 +13,10 @@ This wiki is split into a **player guide** and a **developer guide**.
 
 ## 🎮 For players
 
-- **[Players Guide](Players.md)** — everything you can see and do in-game: the calendar, events, the HUD,
+- **[Players Guide](https://github.com/bettytiger/bettys-better-seasons/wiki/Admin-Commands)** — everything you can see and do in-game: the calendar, events, the HUD,
   how seasons affect your crops, and more.
-- **[Commands](Commands.md)** — `/calendar` and `/season`.
-- **[Configuration](Configuration.md)** — the client and server settings files.
+- **[Commands](https://github.com/bettytiger/bettys-better-seasons/wiki/Admin-Commands)** — `/calendar` and `/season`.
+- **[Configuration](https://github.com/bettytiger/bettys-better-seasons/wiki/Configuration)** — the client and server settings files.
 
 ## 🛠️ For developers
 

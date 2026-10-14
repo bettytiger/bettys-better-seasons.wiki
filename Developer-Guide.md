@@ -6,18 +6,52 @@ Forge events. See **[Datapacks](Datapacks.md)** for the data-driven side.
 
 ## Adding the dependency
 
-**`build.gradle`** — until the library is on a public Maven, drop the jar in a local `libs/` folder:
+### From CurseForge (recommended)
+
+The library is published on CurseForge, so you can pull it with [CurseMaven](https://cursemaven.com).
+In **`build.gradle`**:
 
 ```gradle
 repositories {
+    exclusiveContent {
+        forRepository { maven { url "https://cursemaven.com" } }
+        filter { includeGroup "curse.maven" }
+    }
+}
+
+dependencies {
+    // Betty's Better Seasons 1.1.0 for Minecraft 1.20.1
+    implementation fg.deobf("curse.maven:bettys-better-seasons-1744359:9178282")
+}
+```
+
+`9178282` is the CurseForge file ID of version **1.1.0-1.20.1**. Every upload gets its own file ID, so to use a
+newer version, open that file on CurseForge and copy its **Curse Maven Snippet**.
+
+### Developing alongside the library
+
+If you're changing the library and your mod together, build it locally instead:
+
+- **Local Maven repository** — in the library project run `./gradlew publish`. It writes a Maven repository to
+  `mcmodsrepo/` with the reobfuscated jar **and a sources jar**, so your IDE can show the library's code.
+  Re-run it after each library change.
+- **A copy of the jar** — put `bbetter_seasons-1.1.0-1.20.1.jar` (from the library's `build/libs/`) in your
+  mod's `libs/` folder. No sources.
+
+```gradle
+repositories {
+    // Local Maven repo from `./gradlew publish` (file() handles spaces in the path)
+    maven { url = file("D:/path/to/bettys-better-seasons/mcmodsrepo") }
+    // ...or a folder holding the jar
     flatDir { dirs "libs" }
-    // or, once published:  maven { url = "https://cursemaven.com" }
 }
 
 dependencies {
     implementation fg.deobf("net.bettytiger:bbetter_seasons:1.1.0-1.20.1")
 }
 ```
+
+Keep `fg.deobf(...)` so ForgeGradle remaps the library to your mappings.
 
 **`META-INF/mods.toml`**:
 
@@ -48,6 +82,33 @@ calendar isn't ready yet (e.g. before the first sync).
 | `daysUntil(Level, ResourceLocation season)` | days until that season begins (0 if today), `-1` if unknown |
 | `getEventsOn(Level, CalendarDate)` | events on that date (server-side; empty on client) |
 | `addEvent(ServerLevel, CalendarEvent)` / `removeEvent(ServerLevel, UUID)` | create/remove events in code |
+
+### Adding events from code
+
+Build a `CalendarEvent` (package `net.bettytiger.bbetter_seasons.calendar`) and add it on the server:
+
+```java
+CalendarEvent harvest = new CalendarEvent(
+        UUID.nameUUIDFromBytes("yourmod:harvest_festival".getBytes()), // stable id, see below
+        new ResourceLocation("yourmod", "harvest_festival"),           // event type
+        "Harvest Festival",                                            // title
+        "Crops sell for double today!",                                // description
+        new ResourceLocation("bbetter_seasons", "autumn"),             // season
+        28,                                                            // day: 1..days per season
+        Recurrence.REPEAT_YEARLY,                                      // or ONE_TIME
+        1,                                                             // year (only used by ONE_TIME)
+        null,                                                          // icon: null = the type's icon
+        null,                                                          // color: null = the type's color
+        null,                                                          // owner: null = world event
+        new CompoundTag());                                            // your own data
+
+// Removing first makes this safe to run on every server start without creating duplicates.
+BetterSeasonsAPI.removeEvent(serverLevel, harvest.getId());
+BetterSeasonsAPI.addEvent(serverLevel, harvest);
+```
+
+Both calls sync to all players. For fixed events that every world should start with, an
+[event template](Datapacks.md) is simpler — it is applied once per world and players can delete it.
 
 ### Seasonal crops
 

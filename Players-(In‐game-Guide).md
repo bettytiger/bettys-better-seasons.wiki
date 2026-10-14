@@ -25,6 +25,7 @@ calendar correctly** — one night is one day. A server operator can change any 
 - **F3 debug screen** — shows the weekday, day, sub-season, season, year, the day's progress, and the
   seasonal status of whatever block you're looking at.
 <img width="326" height="95" alt="image" src="https://github.com/user-attachments/assets/ef3a4d9d-a186-4136-a98c-57df75c09957" />
+<img width="1177" height="717" alt="image" src="https://github.com/user-attachments/assets/448f8f70-8118-4420-86f1-a6c894f91461" />
 
 - **Season transition** — when a season changes, a short black fade plays: *"End of Summer"* then
   *"Beginning of Autumn"* in the new season's color. The first time you enter a world you'll see a welcome

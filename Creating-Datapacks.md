@@ -7,6 +7,103 @@ contribute. Everything is reloaded with `/reload` and re-synced to clients.
 > Reminder: a world datapack needs a `pack.mcmeta` at its root, and the files go under
 > `datapacks/<pack>/data/<namespace>/…`.
 
+## Setting up a datapack
+
+There are two ways to ship this data. Pick based on who you are:
+
+- **Standalone datapack** — for pack authors / players. Lives in one world (or is distributed as a `.zip`).
+  Enabled per world, reloadable with `/reload`. **Start here if you're not writing a mod.**
+- **Mod resources** — for mod developers. The same `data/<namespace>/…` files go in your mod under
+  `src/main/resources/`, ship inside the jar, and are always active. Skip to *"As mod resources"* below.
+
+### A. Standalone datapack — step by step
+
+**1. Find your world's datapack folder.** Create the world first, then open:
+
+```
+.minecraft/saves/<Your World>/datapacks/
+```
+
+(In a dev environment that's `run/saves/<Your World>/datapacks/`.) Make a new folder for your pack, e.g.
+`myseasons`.
+
+**2. Create the folder structure** inside it:
+
+```
+myseasons/
+├── pack.mcmeta
+└── data/
+    └── myseasons/                  ← your namespace (any name; lowercase, no spaces)
+        ├── seasons/                ← optional: add/override seasons
+        ├── seasonal/
+        │   └── crops/              ← assign crops to seasons
+        ├── event_templates/        ← optional: pre-fill events
+        └── tags/
+            └── blocks/             ← optional: greenhouse soils
+```
+
+You only need the subfolders for the features you're using — a pack that just gates one crop needs only
+`data/myseasons/seasonal/crops/`.
+
+**3. Add `pack.mcmeta`** at the pack root (`myseasons/pack.mcmeta`). For Minecraft 1.20.1 the format is `15`:
+
+```json
+{
+  "pack": {
+    "pack_format": 15,
+    "description": "My seasonal crops"
+  }
+}
+```
+
+**4. Add your content files** using the formats further down this page. For example, make wheat a
+summer-only crop that withers out of season — `data/myseasons/seasonal/crops/wheat.json`:
+
+```json
+{
+  "targets": ["minecraft:wheat"],
+  "seasons": ["bbetter_seasons:summer"],
+  "out_of_season": "wither"
+}
+```
+
+> The filename (`wheat.json`) and the namespace (`myseasons`) are up to you — only the `targets` inside the
+> file decide which blocks/items are affected. You can reference the built-in seasons
+> (`bbetter_seasons:spring/summer/autumn/winter`) without defining any seasons yourself.
+
+**5. Load it.** If the world is already open, run `/reload`. (A brand-new datapack dropped in while the
+world is loaded is picked up by `/reload`; packs present when the world loads are enabled automatically.)
+
+**6. Verify** it loaded:
+
+```
+/datapack list
+```
+
+`myseasons` should appear as enabled. Then test in-game — e.g. `/season set 1 winter` and watch summer
+wheat stop growing. Use `/season check` while looking at the crop to confirm its status.
+
+**Distributing it:** zip the *contents* of the `myseasons` folder (so `pack.mcmeta` is at the zip root, not
+inside an extra folder) and share the `.zip` — players drop it straight into their world's `datapacks/`.
+
+### B. As mod resources
+
+If you're writing a mod, put the exact same files under your mod's resources:
+
+```
+src/main/resources/data/<your_namespace>/seasonal/crops/*.json
+src/main/resources/data/<your_namespace>/seasons/*.json
+src/main/resources/data/<your_namespace>/event_templates/*.json
+```
+
+No `pack.mcmeta` is needed (your mod already has `pack.mcmeta` for its resources). These load whenever your
+mod is installed and reload with `/reload`. This is how a consumer mod like GardenTCG ships its own crop
+assignments and festival templates.
+
+---
+
+The rest of this page documents each file format.
+
 ## Seasons — `data/<ns>/seasons/*.json`
 
 One file per season. The file's id (`<ns>:<filename>`) is the season id used everywhere else.

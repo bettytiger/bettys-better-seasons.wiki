@@ -2,7 +2,7 @@
 
 How to build on Betty's Better Seasons from your own mod. The library is intentionally thin: it owns the
 date, the seasonal-crop gate, and the calendar UI, and exposes everything else through a public API and
-Forge events. See **[Datapacks](Datapacks.md)** for the data-driven side.
+Forge events. See **[Datapacks](https://github.com/bettytiger/bettys-better-seasons/wiki/Creating-Datapacks)** for the data-driven side.
 
 ## Adding the dependency
 

@@ -13,9 +13,9 @@ In **`build.gradle`**:
 
 ```gradle
 repositories {
-    exclusiveContent {
-        forRepository { maven { url "https://cursemaven.com" } }
-        filter { includeGroup "curse.maven" }
+    maven {
+        url "https://cursemaven.com"
+        content { includeGroup "curse.maven" }
     }
 }
 

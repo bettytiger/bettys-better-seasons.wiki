@@ -15,7 +15,7 @@ repositories {
 }
 
 dependencies {
-    implementation fg.deobf("net.bettytiger:bbetter_seasons:0.0.1-1.20.1")
+    implementation fg.deobf("net.bettytiger:bbetter_seasons:1.0.0-beta-1.20.1")
 }
 ```
 

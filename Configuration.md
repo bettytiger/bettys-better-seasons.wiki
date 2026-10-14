@@ -10,9 +10,8 @@ Betty's Better Seasons uses Forge's TOML config files, generated automatically o
 | --- | --- | --- | --- |
 | `hud` | `enabled` | `true` | Show the date HUD. A mod may turn this off and draw its own. |
 | `hud` | `corner` | `TOP_LEFT` | `TOP_LEFT`, `TOP_RIGHT`, `BOTTOM_LEFT`, `BOTTOM_RIGHT` |
-| `hud` | `scale` | `1.0` | Text scale (0.25–4.0) |
+| `hud` | `scale` | `1.0` | Size of the HUD panel and its text (0.25–4.0) |
 | `hud` | `margin` | `4` | Pixels from the screen edge |
-| | `f3Lines` | `true` | Show calendar lines on the F3 debug screen |
 | | `seasonalTooltips` | `true` | Show "Grows in" lines on seed/crop tooltips |
 | `transition` | `enabled` | `true` | Play the fade when the season changes |
 | `transition` | `durationTicks` | `80` | Transition length in ticks (20 = 1 second), 20–400 |

@@ -1,1 +1,29 @@
-Welcome to the bettys-better-seasons wiki!
+<div align="center">
+
+<img src="../src/main/resources/assets/bbetter_seasons/better_seasons_logo.png" alt="Betty's Better Seasons" width="200" />
+
+# Betty's Better Seasons — Wiki
+
+</div>
+
+Betty's Better Seasons adds a living calendar and seasons to Minecraft. On its own it tracks the date,
+shows it in-game, and can make crops grow only in their season — and it gives other mods the tools to
+build festivals, shops, and seasonal content on top.
+
+This wiki is split into a **player guide** and a **developer guide**.
+
+## 🎮 For players
+
+- **[Players Guide](Players.md)** — everything you can see and do in-game: the calendar, events, the HUD,
+  how seasons affect your crops, and more.
+- **[Commands](Commands.md)** — `/calendar` and `/season`.
+- **[Configuration](Configuration.md)** — the client and server settings files.
+
+## 🛠️ For developers
+
+- **[Developer Guide](Developers.md)** — add the library as a dependency and use the API and events.
+- **[Datapacks](Datapacks.md)** — define seasons, assign crops to seasons, and pre-fill events.
+
+---
+
+**Minecraft** 1.20.1 · **Forge** 47.4.23+ · **Mod ID** `bbetter_seasons` · **License** LGPL-3.0

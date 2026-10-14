@@ -9,7 +9,7 @@ Betty's Better Seasons adds a living calendar and seasons to Minecraft. On its o
 shows it in-game, and can make crops grow only in their season — and it gives other mods the tools to
 build festivals, shops, and seasonal content on top.
 
-This wiki is split into a **player guide** and a **developer guide**.
+This wiki is split into a **player guide** and a **developer guide**, currently for 1.0.0-beta so this wiki could be outdated if you are using a an updated version.
 
 ## 🎮 For players
 

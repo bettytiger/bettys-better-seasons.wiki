@@ -1,7 +1,6 @@
 <div align="center">
 
-<img src="../src/main/resources/assets/bbetter_seasons/better_seasons_logo.png" alt="Betty's Better Seasons" width="200" />
-
+![alt](https://github.com/bettytiger/bettys-better-seasons/blob/Forge-1.20.1/src/main/resources/assets/bbetter_seasons/better_seasons_logo.png)
 # Betty's Better Seasons — Wiki
 
 </div>

@@ -13,6 +13,7 @@ Betty's Better Seasons uses Forge's TOML config files, generated automatically o
 | `hud` | `scale` | `1.0` | Size of the HUD panel and its text (0.25–4.0) |
 | `hud` | `margin` | `4` | Pixels from the screen edge |
 | | `seasonalTooltips` | `true` | Show "Grows in" lines on seed/crop tooltips |
+| | `seasonalColors` | `true` | Tint grass and leaves with the season (colours set per season in its [datapack JSON](Datapacks.md#seasons--datansseasonsjson)) |
 | `transition` | `enabled` | `true` | Play the fade when the season changes |
 | `transition` | `durationTicks` | `80` | Transition length in ticks (20 = 1 second), 20–400 |
 
@@ -30,7 +31,13 @@ that world. To set defaults for **new** worlds, place a copy in `defaultconfigs/
 | `startYear` | `1` | Year the calendar starts from |
 | `subSeasonEarlyEnd` | `10` | Last day of the Early sub-season |
 | `subSeasonMidEnd` | `21` | Last day of the Mid sub-season (rest is Late) |
-| `seasonalDimensions` | `["minecraft:overworld"]` | Dimensions that follow the seasons; others ignore them |
+| `seasonalDimensions` | `["minecraft:overworld"]` | Dimensions that follow the seasons (crops, weather, grass/leaf colours); others ignore them |
+
+### `weather`
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `enabled` | `true` | Apply each season's [weather](Datapacks.md#seasonal-weather) (e.g. snow all winter). While a season forces its weather, `/weather` is overridden; set the `doWeatherCycle` gamerule to `false` to lock the weather instead |
 
 ### `seasonalCrops`
 

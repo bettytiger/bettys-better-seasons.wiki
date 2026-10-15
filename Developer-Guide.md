@@ -21,7 +21,7 @@ repositories {
 
 dependencies {
     // Betty's Better Seasons 1.1.0 for Minecraft 1.20.1
-    implementation fg.deobf("curse.maven:bettys-better-seasons-1744359:9178282")
+    implementation fg.deobf("curse.maven:bettys-better-seasons-1744359:9191585")
 }
 ```
 
@@ -47,7 +47,7 @@ repositories {
 }
 
 dependencies {
-    implementation fg.deobf("net.bettytiger:bbetter_seasons:1.1.0-1.20.1")
+    implementation fg.deobf("net.bettytiger:bbetter_seasons:1.2.0-1.20.1")
 }
 ```
 
@@ -59,7 +59,7 @@ Keep `fg.deobf(...)` so ForgeGradle remaps the library to your mappings.
 [[dependencies."yourmodid"]]
     modId = "bbetter_seasons"
     mandatory = true                  # false if you keep a no-seasons fallback
-    versionRange = "[1.1.0-1.20.1,)"  # match the version you build against
+    versionRange = "[1.2.0-1.20.1,)"  # match the version you build against
     ordering = "AFTER"
     side = "BOTH"
 ```

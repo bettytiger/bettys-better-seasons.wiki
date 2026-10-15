@@ -113,7 +113,10 @@ One file per season. The file's id (`<ns>:<filename>`) is the season id used eve
   "name": "season.bbetter_seasons.spring",
   "color": "#7FC241",
   "order": 0,
-  "icon": "bbetter_seasons:textures/season/spring.png"
+  "icon": "bbetter_seasons:textures/season/spring.png",
+  "tint": "#7CF05A",
+  "tint_strength": 0.4,
+  "weather": "vanilla"
 }
 ```
 
@@ -123,10 +126,51 @@ One file per season. The file's id (`<ns>:<filename>`) is the season id used eve
 | `color` | no | `"#RRGGBB"` string or an integer; used by the HUD and transition |
 | `order` | no | Sort order in the calendar cycle (lower first) |
 | `icon` | no | Optional icon texture |
+| `tint` | no | `"#RRGGBB"` or an integer: the colour grass and leaves blend toward in this season. Omit for vanilla colours |
+| `tint_strength` | no | How strongly to blend toward `tint`, `0.0` (vanilla) to `1.0` (exactly `tint`). Default `0.5` |
+| `weather` | no | `vanilla` (default), `snow`, `rain` or `clear` — see [Seasonal weather](#seasonal-weather) |
+
+**Seasonal colours.** A season's tint is strongest in the **middle** of the season and blends gradually
+toward the neighbouring seasons' tints, so grass and leaves change a little each day and never jump at a
+season change (the last season blends back into the first). Each biome keeps its own character, because
+the tint is blended over the biome's colour rather than replacing it. Leaves follow the grass, including
+birch and spruce. A season without a `tint` fades to vanilla colours at its midpoint. The built-in tints:
+
+| Season | `tint` | `tint_strength` | Look |
+| --- | --- | --- | --- |
+| Spring | `#7CF05A` | `0.40` | Bright green |
+| Summer | `#3FA83A` | `0.30` | Deeper green |
+| Autumn | `#E05A24` | `0.70` | Red-orange |
+| Winter | `#B4DCF5` | `0.85` | Light blue |
+
+Colours only apply in `seasonalDimensions`, and each player can turn them off with the client config
+`seasonalColors`.
+
+### Seasonal weather
+
+| `weather` | Effect for the whole season |
+| --- | --- |
+| `vanilla` | Vanilla's weather cycle (the default) |
+| `snow` | Precipitates the whole season, and rain falls as **snow** everywhere it would rain. Biomes that never rain (deserts, badlands, savannas) stay dry |
+| `rain` | Rains the whole season; cold biomes still snow as usual |
+| `clear` | Clear skies the whole season |
+
+The built-in **Winter** uses `snow`; the other built-in seasons use `vanilla`. When the season ends, the
+weather carries on for up to two minutes and then returns to the vanilla cycle (so the last of winter's
+snow turns to spring rain).
+
+While it snows, it counts as snow rather than rain, as in vanilla snowy biomes: fires stay lit, lightning
+doesn't strike, mobs don't get wet, and cauldrons fill with powder snow. Snow **doesn't pile up** on the
+ground. Only what falls from the sky changes.
+
+Weather only applies in `seasonalDimensions`. `/weather` is overridden while a season forces its weather.
+To lock the weather, set the `doWeatherCycle` gamerule to `false` (seasons then leave it alone), or turn
+seasonal weather off with the server config `weather.enabled`.
 
 The mod ships Spring/Summer/Autumn/Winter (orders 0–3). Add files to insert new seasons; seasons are
 referenced by id, so renaming or reordering never breaks crop or event references. If a crop names a
-season that doesn't exist, it's treated as growing in **all** seasons and logged as a warning.
+season that doesn't exist (a typo, or a season a pack removed), that id is ignored and a warning naming the
+file is logged; if **none** of a crop's seasons exist, it grows in **all** seasons rather than never.
 
 ## Seasonal crops — `data/<ns>/seasonal/crops/*.json`
 
@@ -147,7 +191,7 @@ so crops behave vanilla until a pack adds entries.
 | Field | Meaning |
 | --- | --- |
 | `targets` | List of: a block id, a block tag (`#ns:tag`), or an item id prefixed `item:`. A block's seed/`BlockItem` inherits its block's entry automatically. |
-| `seasons` | Season ids the crop grows in. Omit, use `[]`, or `"all"` for every season. |
+| `seasons` | Season ids the crop grows in: one id as a string, or a list of ids for a multi-season crop. Omit it, or use `[]`, `"all"` or `["all"]`, for a crop that grows all year. |
 | `out_of_season` | `none` (default), `slow`, `stop`, or `wither` (see table below) |
 | `growth` | Optional per-season growth multiplier (`1.0` = normal, `0.5` = half). Only applies in a season it grows in. |
 | `peak` | Optional sub-season bonus: `season`, `sub_season` (`early`/`mid`/`late`), `growth` multiplier |
@@ -159,6 +203,35 @@ so crops behave vanilla until a pack adds entries.
 | `slow` | Growth chance × `slowFactor` (server config, default 0.25) | Allowed |
 | `stop` | No growth; crop stays alive | Blocked |
 | `wither` | Crop withers on its next tick | Blocked |
+
+### Multi-season and all-year crops
+
+A **multi-season** crop lists every season it grows in, and can grow at a different speed in each:
+
+```json
+{
+  "targets": ["minecraft:carrots"],
+  "seasons": ["bbetter_seasons:spring", "bbetter_seasons:autumn"],
+  "out_of_season": "slow",
+  "growth": { "bbetter_seasons:autumn": 0.75 }
+}
+```
+
+An **all-year** crop is never out of season, so `out_of_season` doesn't apply — but an entry is still useful
+to vary its speed through the year, or to override a pack that restricted the crop:
+
+```json
+{
+  "targets": ["minecraft:potatoes"],
+  "seasons": "all",
+  "growth": { "bbetter_seasons:winter": 0.5 }
+}
+```
+
+Tooltips show *"Grows in: Spring, Autumn"* for the first and *"Grows in: All seasons"* for the second.
+
+> `growth` and `peak` values below `1.0` slow any crop down. Values **above** `1.0` only speed up crops whose
+> code reads `BetterSeasonsAPI.getGrowthModifier` — vanilla crops can be slowed but not sped up.
 
 ### Greenhouse soils — block tag
 
